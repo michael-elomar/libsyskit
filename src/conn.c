@@ -61,7 +61,7 @@ static void conn_process_read_stream(struct neutron_conn *conn)
 	do {
 		conn->readbuf.datalen = read(
 			conn->fd, conn->readbuf.data, conn->readbuf.capacity);
-	} while (conn->readbuf.datalen < 0 && errno != EINTR);
+	} while (conn->readbuf.datalen < 0 && errno == EINTR);
 
 	if (conn->readbuf.datalen > 0) {
 		int ret = neutron_ctx_notify_event(
@@ -92,7 +92,7 @@ static void conn_process_read_dgram(struct neutron_conn *conn)
 						 0,
 						 (struct sockaddr *)conn->peer,
 						 &conn->peer_addrlen);
-	} while (conn->readbuf.datalen < 0 && errno != EINTR);
+	} while (conn->readbuf.datalen < 0 && errno == EINTR);
 
 	if (conn->readbuf.datalen > 0) {
 		int ret = neutron_ctx_notify_event(

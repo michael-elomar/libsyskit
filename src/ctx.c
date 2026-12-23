@@ -173,7 +173,7 @@ struct neutron_loop *neutron_ctx_get_loop(struct neutron_ctx *ctx)
 struct neutron_addr *neutron_addr_parse(const char *address)
 {
 	if (strlen(address) > 64)
-		return EINVAL;
+		return NULL;
 
 	int ret = 0;
 	struct neutron_addr *neutron_addr =
